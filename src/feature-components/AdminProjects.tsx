@@ -4,6 +4,7 @@ import { ListOfProjects } from '../base-components/ListOfProjects';
 import { MTdnaPublicResults } from '../base-components/MTdnaPublicResults';
 import { YdnaPublicResults } from '../base-components/YdnaPublicResults';
 import adminProjects from '../data/ftdna/admin-projects.json';
+import { YdnaOnDiscover } from './y-dna/YdnaOnDiscover';
 
 export function AdminProjects() {
   return (
@@ -43,6 +44,8 @@ export function AdminProjects() {
           </Col>
         </Row>
       </Container>
+
+      <YdnaOnDiscover />
     </>
   );
 }
