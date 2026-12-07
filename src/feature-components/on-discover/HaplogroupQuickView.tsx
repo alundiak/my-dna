@@ -9,9 +9,12 @@ import {
   Row
 } from 'reactstrap';
 
-const haplogroupRegex = /^[A-Z]-[A-Z]{2,}[0-9]+$/;
+const haplogroupRegex = /^[A-Z]-[A-Z]{1,4}[0-9]+$/;
+// TBD change fro mtDNA
 
-export const YdnaOnDiscover: React.FC = () => {
+export const HaplogroupQuickView: React.FC = () => {
+  const [dnaType, setDnaType] = useState('y-dna');
+
   const [haplogroup, setHaplogroup] = useState('I-FGC63213');
 
   const isValid = haplogroupRegex.test(haplogroup);
@@ -19,7 +22,7 @@ export const YdnaOnDiscover: React.FC = () => {
   const iframeRef = React.useRef<HTMLIFrameElement>(null);
 
   const hg = encodeURIComponent(haplogroup.trim());
-  const iframeUrl = `https://discover.familytreedna.com/y-dna/${hg}/path`;
+  const iframeUrl = `https://discover.familytreedna.com/${dnaType}/${hg}/path`;
 
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -35,7 +38,7 @@ export const YdnaOnDiscover: React.FC = () => {
   return (
     <>
       <h3 id="my-ftdna-projects">
-        Y-DNA haplogroup quick view on FamilyTreeDNA Discover
+        Haplogroup quick view on FamilyTreeDNA Discover
       </h3>
 
       <Container fluid className="bg-light border rounded p-3">
@@ -44,6 +47,17 @@ export const YdnaOnDiscover: React.FC = () => {
             <Form onSubmit={handleSearch}>
               <FormGroup>
                 <div className="d-flex align-items-start gap-2 align-items-center ">
+                  <Input
+                    type="select"
+                    id="dna-type"
+                    value={dnaType}
+                    onChange={(e) => setDnaType(e.target.value)}
+                    style={{ width: '200px' }}
+                  >
+                    <option value="y-dna">Y-DNA</option>
+                    <option value="mtdna">mtDNA</option>
+                  </Input>
+
                   <Input
                     id="ydna-haplogroup-id"
                     name="ydna-haplogroup-name"

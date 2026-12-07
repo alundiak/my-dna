@@ -41,6 +41,8 @@ export const sideNavData = [
   { id: 'y-dna-public', label: 'Y-DNA Public' },
   { id: 'mt-dna-public', label: 'mtDNA Public' },
 
+  { id: 'haplogroup-on-discover', label: 'Haplogroup View' },
+
   { id: 'y-group-time-tree', label: 'Y-DNA Group Time Tree' },
   // { id: 'mt-group-time-tree', label: 'mt-DNA Group Time Tree' },
 
